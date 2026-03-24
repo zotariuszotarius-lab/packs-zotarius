@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Packs</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: #1e293b;
+      border-radius: 15px;
+      padding: 60px 20px;
+      text-align: center;
+      font-size: 22px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      background: #334155;
+    }
+
+    .download-section {
+      display: none;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .download-btn {
+      background: #22c55e;
+      padding: 15px 30px;
+      border-radius: 10px;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .back-btn {
+      margin-top: 20px;
+      background: #475569;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Choisis un pack</h1>
+
+<div class="grid" id="menu">
+  <div class="card" onclick="openPack('fond')">Fond Vert</div>
+  <div class="card" onclick="openPack('sound')">Sound Effect</div>
+  <div class="card" onclick="openPack('render')">Render</div>
+  <div class="card" onclick="openPack('assets')">Assets</div>
+</div>
+
+<div class="download-section" id="download">
+  <h2 id="packName"></h2>
+  <button class="download-btn" onclick="download()">Télécharger</button>
+  <br>
+  <button class="back-btn" onclick="goBack()">⬅ Retour</button>
+</div>
+
+<script>
+  let current = "";
+
+  function openPack(type) {
+    current = type;
+
+    const names = {
+      fond: "Pack Fond Vert",
+      sound: "Pack Sound Effect",
+      render: "Pack Render",
+      assets: "Pack Assets"
+    };
+
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("download").style.display = "block";
+    document.getElementById("packName").innerText = names[type];
+  }
+
+  function goBack() {
+    document.getElementById("menu").style.display = "grid";
+    document.getElementById("download").style.display = "none";
+  }
+
+  function download() {
+    // Remplace les liens ici
+    const links = {
+      fond: "https://tonlien.com/fond.zip",
+      sound: "https://tonlien.com/sound.zip",
+      render: "https://tonlien.com/render.zip",
+      assets: "https://tonlien.com/assets.zip"
+    };
+
+    window.location.href = links[current];
+  }
+</script>
+
+</body>
+</html>
